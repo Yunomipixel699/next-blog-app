@@ -24,8 +24,7 @@ const Header: React.FC = () => {
 <div>
   <Link href="/about">About</Link>
 </div>
-<div>検索</div>  {/* 追加 */}
-        </div>
+    </div>
       </div>
     </header>
   );
