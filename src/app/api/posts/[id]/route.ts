@@ -49,3 +49,30 @@ export const GET = async (req: NextRequest, routeParams: RouteParams) => {
     );
   }
 };
+
+export const DELETE = async (
+  _req: Request,
+  { params }: { params: Promise<{ id: string }> },
+) => {
+  try {
+    const { id } = await params;
+
+    await prisma.$transaction([
+      prisma.postCategory.deleteMany({
+        where: { postId: id },
+      }),
+      prisma.post.delete({
+        where: { id },
+      }),
+    ]);
+
+    return NextResponse.json({ message: "削除しました" });
+  } catch (error) {
+    console.error(error);
+
+    return NextResponse.json(
+      { error: "投稿記事の削除に失敗しました" },
+      { status: 500 },
+    );
+  }
+};

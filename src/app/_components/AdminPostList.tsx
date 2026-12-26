@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import type { Post } from "@/app/_types/Post";
 
@@ -7,13 +8,48 @@ type Props = {
   posts: Post[];
 };
 
-const AdminPostList: React.FC<Props> = ({ posts }) => {
-  if (posts.length === 0) {
-    return <p>投稿記事がありません。</p>;
-  }
+const AdminPostList: React.FC<Props> = ({
+  posts: initialPosts,
+}) => {
+  const [posts, setPosts] = useState<Post[]>(initialPosts);
+  const [error, setError] = useState("");
+
+  const handleDelete = async (id: string) => {
+    if (!window.confirm("この記事を削除しますか？")) {
+      return;
+    }
+
+    setError("");
+
+    try {
+      const response = await fetch(`/api/posts/${id}`, {
+        method: "DELETE",
+      });
+
+      if (!response.ok) {
+        throw new Error("投稿記事の削除に失敗しました");
+      }
+
+      setPosts((prev) =>
+        prev.filter((post) => post.id !== id),
+      );
+    } catch (error) {
+      setError(
+        error instanceof Error
+          ? error.message
+          : "予期せぬエラーが発生しました",
+      );
+    }
+  };
 
   return (
     <div className="space-y-3">
+      {error && <p className="text-red-500">{error}</p>}
+
+      {posts.length === 0 && (
+        <p>投稿記事がありません。</p>
+      )}
+
       {posts.map((post) => (
         <div
           key={post.id}
@@ -47,6 +83,14 @@ const AdminPostList: React.FC<Props> = ({ posts }) => {
             >
               編集
             </Link>
+
+            <button
+              type="button"
+              onClick={() => handleDelete(post.id)}
+              className="rounded bg-red-600 px-3 py-1 text-white"
+            >
+              削除
+            </button>
           </div>
         </div>
       ))}
