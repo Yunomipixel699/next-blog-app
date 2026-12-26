@@ -9,6 +9,7 @@ import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 const Page: React.FC = () => {
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [fetchError, setFetchError] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     const fetchPosts = async () => {
@@ -49,11 +50,40 @@ const Page: React.FC = () => {
     );
   }
 
+  // 全角/半角・大文字/小文字の違いを無視する
+  const normalize = (text: string) => text.normalize("NFKC").toLowerCase();
+
+  // 空白区切りのキーワードをすべて含む記事だけを残す (AND検索)
+  const keywords = normalize(query).split(/\s+/).filter(Boolean);
+  const filteredPosts = posts.filter((post) => {
+    const target = normalize(
+      [
+        post.title,
+        post.content.replace(/<[^>]*>/g, ""), // HTMLタグは検索対象外
+        ...post.categories.map(({ category }) => category.name),
+      ].join("\n"),
+    );
+    return keywords.every((keyword) => target.includes(keyword));
+  });
+
   return (
     <main>
       <div className="mb-2 text-2xl font-bold">Main</div>
+      <input
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="タイトル・本文・カテゴリで検索"
+        aria-label="記事を検索"
+        className="mb-3 w-full rounded-md border border-slate-400 px-3 py-1.5"
+      />
+      {keywords.length > 0 && (
+        <p className="mb-2 text-sm text-slate-500">
+          {filteredPosts.length}件の記事が見つかりました
+        </p>
+      )}
       <div className="space-y-3">
-        {posts.map((post) => (
+        {filteredPosts.map((post) => (
           <PostSummary key={post.id} post={post} />
         ))}
       </div>
