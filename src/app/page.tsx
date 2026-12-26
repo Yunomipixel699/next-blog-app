@@ -1,4 +1,5 @@
 "use client";
+
 import { useState, useEffect } from "react";
 import type { Post } from "@/app/_types/Post";
 import PostSummary from "@/app/_components/PostSummary";
@@ -9,34 +10,31 @@ const Page: React.FC = () => {
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [fetchError, setFetchError] = useState<string | null>(null);
 
-  // 環境変数から「APIキー」と「エンドポイント」を取得
-  const apiBaseEp = process.env.NEXT_PUBLIC_MICROCMS_BASE_EP!;
-  const apiKey = process.env.NEXT_PUBLIC_MICROCMS_API_KEY!;
-
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const requestUrl = `${apiBaseEp}/posts`;
-        const response = await fetch(requestUrl, {
+        const response = await fetch("/api/posts", {
           method: "GET",
-          cache: "no-store", // キャッシュを利用しない
-          headers: {
-            "X-MICROCMS-API-KEY": apiKey,
-          },
+          cache: "no-store",
         });
+
         if (!response.ok) {
           throw new Error("データの取得に失敗しました");
         }
+
         const data = await response.json();
-        setPosts(data.contents as Post[]);
+        setPosts(data as Post[]);
       } catch (e) {
         setFetchError(
-          e instanceof Error ? e.message : "予期せぬエラーが発生しました",
+          e instanceof Error
+            ? e.message
+            : "予期せぬエラーが発生しました",
         );
       }
     };
+
     fetchPosts();
-  }, [apiBaseEp, apiKey]);
+  }, []);
 
   if (fetchError) {
     return <div>{fetchError}</div>;
@@ -45,7 +43,10 @@ const Page: React.FC = () => {
   if (!posts) {
     return (
       <div className="text-gray-500">
-        <FontAwesomeIcon icon={faSpinner} className="mr-1 animate-spin" />
+        <FontAwesomeIcon
+          icon={faSpinner}
+          className="mr-1 animate-spin"
+        />
         Loading...
       </div>
     );

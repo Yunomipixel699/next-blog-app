@@ -14,7 +14,7 @@ const PostSummary: React.FC<Props> = (props) => {
     <div className="space-y-2 border border-slate-400 p-3">
       <div className="flex items-center justify-between">
         <div className="flex space-x-1.5">
-          {post.categories.map((category) => (
+          {post.categories.map(({ category }) => (
             <div
               key={category.id}
               className="rounded-md border border-slate-400 px-2 py-0.5 text-xs text-slate-600"
