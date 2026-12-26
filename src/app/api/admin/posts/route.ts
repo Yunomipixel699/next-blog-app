@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { NextResponse, NextRequest } from "next/server";
 import type { Post } from "@/generated/prisma/client";
+import { requireAdmin } from "@/lib/requireAdmin";
 
 type RequestBody = {
   title: string;
@@ -10,6 +11,8 @@ type RequestBody = {
 };
 
 export const POST = async (req: NextRequest) => {
+  const authError = await requireAdmin(req);
+  if (authError) return authError;
   try {
     const requestBody: RequestBody = await req.json();
 
