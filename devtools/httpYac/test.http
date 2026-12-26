@@ -1,0 +1,23 @@
+# [Ctrl]+[Alt]+[R] で各セクションを実行
+
+### 投稿記事の一覧(記事のidを確認)
+GET http://localhost:3000/api/posts
+
+### カテゴリの一覧(カテゴリのidを確認)
+GET http://localhost:3000/api/categories
+
+### 投稿記事の更新
+@post_id = cb8ba4e6-1856-4e99-b16f-2e8c866f5d3f
+@category_id = f60d9459-6e8e-4c74-8631-3643a9b42a8c
+PUT http://localhost:3000/api/admin/posts/{{post_id}}
+Content-Type: application/json
+
+{
+  "title": "更新後のタイトル",
+  "content": "更新後の本文",
+  "coverImageURL": "https://w1980.blob.core.windows.net/pg3/cover-img-red.jpg",
+  "categoryIds": ["{{category_id}}"]
+}
+
+### 更新結果の確認
+GET http://localhost:3000/api/posts/{{post_id}}

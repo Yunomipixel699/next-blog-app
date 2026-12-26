@@ -1,0 +1,14 @@
+# [Ctrl]+[Alt]+[R] で各セクションを実行
+
+@service_id = 8gggb9rst8
+@api_key = xdCT7vXXMWMdgo6sKwAVAfTobCeHYBPCi07J
+@post_id = rgvb9ob6b1dr
+
+### 全投稿の取得
+GET https://{{service_id}}.microcms.io/api/v1/categories
+X-MICROCMS-API-KEY : {{api_key}}
+
+### 単投稿の取得
+GET https://{{service_id}}.microcms.io/api/v1/categories/{{post_id}}
+X-MICROCMS-API-KEY : {{api_key}}
+

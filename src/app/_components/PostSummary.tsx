@@ -13,7 +13,6 @@ const PostSummary: React.FC<Props> = (props) => {
   return (
     <div className="space-y-2 border border-slate-400 p-3">
       <div className="flex items-center justify-between">
-        <div className="text-sm text-slate-500">{formattedDate}</div>
         <div className="flex space-x-1.5">
           {post.categories.map((category) => (
             <div
@@ -33,7 +32,9 @@ const PostSummary: React.FC<Props> = (props) => {
           dangerouslySetInnerHTML={{ __html: post.content }}
         />
       </Link>
+              <div className="text-sm text-slate-500">{formattedDate}</div>
     </div>
+    
   );
 };
 
