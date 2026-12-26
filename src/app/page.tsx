@@ -19,16 +19,16 @@ const Page: React.FC = () => {
         });
 
         if (!response.ok) {
-          throw new Error("データの取得に失敗しました");
+          throw new Error(
+            `データの取得に失敗しました (${response.status})`,
+          );
         }
 
         const data = await response.json();
         setPosts(data as Post[]);
       } catch (e) {
         setFetchError(
-          e instanceof Error
-            ? e.message
-            : "予期せぬエラーが発生しました",
+          e instanceof Error ? e.message : "予期せぬエラーが発生しました",
         );
       }
     };
@@ -43,10 +43,7 @@ const Page: React.FC = () => {
   if (!posts) {
     return (
       <div className="text-gray-500">
-        <FontAwesomeIcon
-          icon={faSpinner}
-          className="mr-1 animate-spin"
-        />
+        <FontAwesomeIcon icon={faSpinner} className="mr-1 animate-spin" />
         Loading...
       </div>
     );
