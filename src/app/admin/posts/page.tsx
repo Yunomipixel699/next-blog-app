@@ -11,6 +11,7 @@ const Page: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [fetchError, setFetchError] = useState("");
   const [categoryId, setCategoryId] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     const fetchPosts = async () => {
@@ -60,10 +61,24 @@ const Page: React.FC = () => {
       </Link>
 
       <div className="mt-3">
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="タイトル・本文・カテゴリで検索"
+          aria-label="記事を検索"
+          className="mb-3 w-full rounded-md border border-slate-400 px-3 py-1.5"
+        />
         <CategoryFilter selectedId={categoryId} onChange={setCategoryId} />
+          {(query.length > 0 || categoryId) && (
+        <p className="mb-2 text-sm text-slate-500">
+          {filteredPosts.length}件の記事が見つかりました
+        </p>
+      )}
       </div>
 
-      <AdminPostList posts={posts} categoryId={categoryId} />
+      <AdminPostList posts={posts} query={query} categoryId={categoryId} />
+      
     </main>
   );
 };

@@ -3,14 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { Post } from "@/app/_types/Post";
+import { PostFilter } from "@/app/_components/PostFilter";
 
 type Props = {
   posts: Post[];
+  query: string;
   categoryId: string | null;
 };
 
 const AdminPostList: React.FC<Props> = ({
   posts: initialPosts,
+  query,
   categoryId,
 }) => {
   const [posts, setPosts] = useState<Post[]>(initialPosts);
@@ -44,11 +47,7 @@ const AdminPostList: React.FC<Props> = ({
     }
   };
 
-  const visiblePosts = categoryId
-    ? posts.filter((post) =>
-        post.categories.some(({ category }) => category.id === categoryId),
-      )
-    : posts;
+  const visiblePosts = PostFilter(posts, query, categoryId);
 
   return (
     <div className="space-y-3">
