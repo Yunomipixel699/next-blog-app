@@ -55,12 +55,6 @@ const AdminPostList: React.FC<Props> = ({
     <div className="space-y-3">
       {error && <p className="text-red-500">{error}</p>}
 
-      {(query.trim() || categoryId) && (
-        <p className="text-sm text-slate-500">
-          {visiblePosts.length}件の記事が見つかりました
-        </p>
-      )}
-
       {isFiltering && (
         <p className="text-sm text-slate-500">
           {visiblePosts.length}件の記事が見つかりました
@@ -74,7 +68,7 @@ const AdminPostList: React.FC<Props> = ({
       {visiblePosts.map((post) => (
         <div
           key={post.id}
-          className="flex items-center justify-between gap-4 rounded-lg border p-4"
+          className="flex flex-col gap-3 rounded-lg border p-4 sm:flex-row sm:items-center sm:gap-4"
         >
                     {post.coverImageURL && (
             <Image
@@ -83,12 +77,13 @@ const AdminPostList: React.FC<Props> = ({
               width={160}
               height={90}
               unoptimized // remotePatterns にないホストでもエラーにしない
-              className="aspect-video w-24 shrink-0 rounded-md object-cover sm:w-40"
+              className="aspect-video w-full shrink-0 rounded-md object-cover sm:w-40"
             />
           )}
 
           <div className="min-w-0 flex-1 space-y-2">
-            <h2 className="text-lg font-bold">
+            <h2 className="break-words text-lg font-bold">
+
               {post.title}
             </h2>
 
@@ -108,7 +103,7 @@ const AdminPostList: React.FC<Props> = ({
             </div>
           </div>
 
-          <div className="flex shrink-0 gap-2">
+          <div className="flex shrink-0 justify-end gap-2">
             <Link
               href={`/admin/posts/${post.id}/edit`}
               className="rounded bg-blue-600 px-3 py-1 text-white"

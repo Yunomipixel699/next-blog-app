@@ -14,8 +14,8 @@ const main = async () => {
   // 投稿記事データの作成  (テーブルに対するレコードの挿入)
   const p1 = await prisma.post.create({
     data: {
-      title: "投稿1",
-      content: "投稿1の本文。<br/>投稿1の本文。投稿1の本文。",
+      title: "投稿",
+      content: "投稿の本文。<br/>投稿の本文。投稿の本文。",
       coverImageURL:
         "https://w1980.blob.core.windows.net/pg3/cover-img-red.jpg",
       categories: {
@@ -26,8 +26,8 @@ const main = async () => {
 
   const p2 = await prisma.post.create({
     data: {
-      title: "投稿2",
-      content: "投稿2の本文。<br/>投稿2の本文。投稿2の本文。",
+      title: "Markdownのテスト",
+      content: "# Markdownが\n## 使用できます\n```\nCode block\n```",
       coverImageURL:
         "https://w1980.blob.core.windows.net/pg3/cover-img-green.jpg",
       categories: {
