@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { Post } from "@/app/_types/Post";
-import { PostFilter } from "@/app/_components/PostFilter";
+import { PostFilter, toKeywords } from "@/app/_components/PostFilter";
 
 type Props = {
   posts: Post[];
@@ -48,10 +48,17 @@ const AdminPostList: React.FC<Props> = ({
   };
 
   const visiblePosts = PostFilter(posts, query, categoryId);
+  const isFiltering = toKeywords(query).length > 0 || categoryId !== null;
 
   return (
     <div className="space-y-3">
       {error && <p className="text-red-500">{error}</p>}
+
+      {isFiltering && (
+        <p className="text-sm text-slate-500">
+          {visiblePosts.length}件の記事が見つかりました
+        </p>
+      )}
 
       {visiblePosts.length === 0 && (
         <p>投稿記事がありません。</p>
