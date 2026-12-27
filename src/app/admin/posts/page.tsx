@@ -4,11 +4,13 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import type { Post } from "@/app/_types/Post";
 import AdminPostList from "@/app/_components/AdminPostList";
+import CategoryFilter from "@/app/_components/CategoryFilter";
 
 const Page: React.FC = () => {
   const [posts, setPosts] = useState<Post[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [fetchError, setFetchError] = useState("");
+  const [categoryId, setCategoryId] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchPosts = async () => {
@@ -57,7 +59,11 @@ const Page: React.FC = () => {
         新規作成
       </Link>
 
-      <AdminPostList posts={posts} />
+      <div className="mt-3">
+        <CategoryFilter selectedId={categoryId} onChange={setCategoryId} />
+      </div>
+
+      <AdminPostList posts={posts} categoryId={categoryId} />
     </main>
   );
 };

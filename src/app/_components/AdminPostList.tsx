@@ -6,10 +6,12 @@ import type { Post } from "@/app/_types/Post";
 
 type Props = {
   posts: Post[];
+  categoryId: string | null;
 };
 
 const AdminPostList: React.FC<Props> = ({
   posts: initialPosts,
+  categoryId,
 }) => {
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [error, setError] = useState("");
@@ -42,15 +44,21 @@ const AdminPostList: React.FC<Props> = ({
     }
   };
 
+  const visiblePosts = categoryId
+    ? posts.filter((post) =>
+        post.categories.some(({ category }) => category.id === categoryId),
+      )
+    : posts;
+
   return (
     <div className="space-y-3">
       {error && <p className="text-red-500">{error}</p>}
 
-      {posts.length === 0 && (
+      {visiblePosts.length === 0 && (
         <p>投稿記事がありません。</p>
       )}
 
-      {posts.map((post) => (
+      {visiblePosts.map((post) => (
         <div
           key={post.id}
           className="flex items-center justify-between gap-4 rounded-lg border p-4"

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useAuth } from "@/app/_hooks/useAuth";
 
 type Category = {
   id: string;
@@ -10,6 +11,7 @@ type Category = {
 
 const Page: React.FC = () => {
   const router = useRouter();
+  const { token } = useAuth();
 
   // フォームの入力内容
   const [title, setTitle] = useState("");
@@ -77,6 +79,11 @@ const Page: React.FC = () => {
 
     if (!isValid || isSubmitting) return;
 
+    if (!token) {
+      setError("ログイン情報を取得できません。再度ログインしてください");
+      return;
+    }
+
     setIsSubmitting(true);
     setError("");
 
@@ -85,6 +92,7 @@ const Page: React.FC = () => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: token,
         },
         body: JSON.stringify({
           title: title.trim(),

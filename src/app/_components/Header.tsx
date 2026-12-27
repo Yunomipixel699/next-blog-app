@@ -8,14 +8,12 @@ import { useAuth } from "@/app/_hooks/useAuth";
 import { useRouter } from "next/navigation";
 
 const Header: React.FC = () => {
-  // ▼ 追加
   const router = useRouter();
   const { isLoading, session } = useAuth();
   const logout = async () => {
     await supabase.auth.signOut();
     router.replace("/");
   };
-  // ▲ 追加
 
   return (
     <header>
@@ -30,10 +28,10 @@ const Header: React.FC = () => {
           <div>
             <Link href="/">
               <FontAwesomeIcon icon={faFish} className="mr-1" />
-              Header
+              YunomiPixel Blog
             </Link>
           </div>
-          <nav aria-label="メインメニュー" className="flex flex-wrap gap-3">
+          <nav aria-label="main menu" className="flex flex-wrap gap-3">
 
             {!isLoading &&
               (session ? (
@@ -43,6 +41,7 @@ const Header: React.FC = () => {
               ))}
 
             <Link href="/about">About</Link>
+            <Link href="/admin">Admin</Link>
           </nav>
         </div>
       </div>
