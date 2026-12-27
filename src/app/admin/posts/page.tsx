@@ -70,11 +70,6 @@ const Page: React.FC = () => {
           className="mb-3 w-full rounded-md border border-slate-400 px-3 py-1.5"
         />
         <CategoryFilter selectedId={categoryId} onChange={setCategoryId} />
-          {(query.length > 0 || categoryId) && (
-        <p className="mb-2 text-sm text-slate-500">
-          {filteredPosts.length}件の記事が見つかりました
-        </p>
-      )}
       </div>
 
       <AdminPostList posts={posts} query={query} categoryId={categoryId} />
