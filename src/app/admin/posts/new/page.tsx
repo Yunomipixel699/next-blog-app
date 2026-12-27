@@ -169,14 +169,7 @@ const Page: React.FC = () => {
             本文
           </label>
 
-          <textarea
-            id="content"
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-            rows={10}
-            className="w-full rounded border p-2"
-            required
-          />
+          <MarkdownEditor value={content} onChange={setContent} />
         </div>
 
         {/* カバー画像 */}
