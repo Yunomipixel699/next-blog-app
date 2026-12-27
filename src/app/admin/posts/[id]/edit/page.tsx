@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import MarkdownEditor from "@/app/_components/MarkdownEditor";
+import ValidationAlert from "@/app/_components/ValidationAlert";
+import { isValdTitle } from "@/app/_components/isValdTitle";
 
 type Category = {
   id: string;
@@ -34,6 +36,8 @@ const Page: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState("");
+
+  const titleError = isValdTitle(title);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -90,6 +94,7 @@ const Page: React.FC = () => {
     e: React.FormEvent<HTMLFormElement>,
   ) => {
     e.preventDefault();
+    if (titleError) return;
     setIsSaving(true);
     setError("");
 
@@ -149,6 +154,7 @@ const Page: React.FC = () => {
             className="w-full rounded border p-2"
             required
           />
+          <ValidationAlert msg={titleError} />
         </div>
 
         <div className="space-y-2">
@@ -196,7 +202,7 @@ const Page: React.FC = () => {
         <div className="flex gap-4">
           <button
             type="submit"
-            disabled={isSaving}
+            disabled={isSaving || titleError !== ""}
             className="rounded bg-blue-600 px-4 py-2 text-white disabled:opacity-50"
           >
             {isSaving ? "保存中..." : "変更を保存"}

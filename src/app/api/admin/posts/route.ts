@@ -2,6 +2,7 @@ import { prisma } from "@/lib/prisma";
 import { NextResponse, NextRequest } from "next/server";
 import type { Post } from "@/generated/prisma/client";
 import { requireAdmin } from "@/lib/requireAdmin";
+import { isValdTitle } from "@/app/_components/isValdTitle";
 
 type RequestBody = {
   title: string;
@@ -42,6 +43,12 @@ export const POST = async (req: NextRequest) => {
         coverImageURL,
       },
     });
+
+    const titleError = isValdTitle(title);
+      if (titleError) {
+        return NextResponse.json({ error: titleError }, { status: 400 });
+      }
+
 
     // 中間テーブルにレコードを追加
     for (const categoryId of categoryIds) {

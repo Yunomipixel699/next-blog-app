@@ -1,4 +1,5 @@
 "use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import type { Post } from "@/app/_types/Post";
@@ -12,8 +13,11 @@ const PostSummary: React.FC<Props> = (props) => {
   const formattedDate = post.createdAt.slice(0, 10);
 
   return (
-    <div className="space-y-2 border border-slate-400 p-3">
-      <Link href={`/posts/${post.id}`} className="flex gap-3">
+    <div className="border border-slate-400 p-3">
+      <Link
+        href={`/posts/${post.id}`}
+        className="flex flex-col gap-3 sm:flex-row sm:items-center"
+      >
         {post.coverImageURL && (
           <Image
             src={post.coverImageURL}
@@ -21,11 +25,15 @@ const PostSummary: React.FC<Props> = (props) => {
             width={160}
             height={90}
             unoptimized
-            className="aspect-video w-28 shrink-0 self-start rounded-md object-cover sm:w-40"
+            className="aspect-video w-full shrink-0 rounded-md object-cover sm:w-40"
           />
         )}
+
         <div className="min-w-0 flex-1 space-y-1.5">
-          <div className="text-lg font-semibold">{post.title}</div>
+          <div className="break-words text-lg font-semibold">
+            {post.title}
+          </div>
+
           <div className="flex flex-wrap gap-1.5">
             {post.categories.map(({ category }) => (
               <div
@@ -36,7 +44,10 @@ const PostSummary: React.FC<Props> = (props) => {
               </div>
             ))}
           </div>
-          <div className="text-right text-sm text-slate-500">{formattedDate}</div>
+
+          <div className="text-right text-sm text-slate-500">
+            {formattedDate}
+          </div>
         </div>
       </Link>
     </div>

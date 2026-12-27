@@ -3,6 +3,9 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/app/_hooks/useAuth";
+import MarkdownEditor from "@/app/_components/MarkdownEditor";
+import ValidationAlert from "@/app/_components/ValidationAlert";
+import { isValdTitle } from "@/app/_components/isValdTitle";
 
 type Category = {
   id: string;
@@ -26,6 +29,8 @@ const Page: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
+
+  const titleError = isValdTitle(title);
 
   // カテゴリ一覧を取得
   useEffect(() => {
@@ -68,6 +73,7 @@ const Page: React.FC = () => {
   // 入力内容のバリデーション
   const isValid =
     title.trim().length > 0 &&
+    titleError === "" &&
     content.trim().length > 0 &&
     coverImageURL.trim().length > 0;
 
@@ -151,6 +157,7 @@ const Page: React.FC = () => {
             className="w-full rounded border p-2"
             required
           />
+          <ValidationAlert msg={titleError} />
         </div>
 
         {/* 本文 */}
