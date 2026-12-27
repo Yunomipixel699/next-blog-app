@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import type { Post } from "@/app/_types/Post";
 import { PostFilter, toKeywords } from "@/app/_components/PostFilter";
 
@@ -54,6 +55,12 @@ const AdminPostList: React.FC<Props> = ({
     <div className="space-y-3">
       {error && <p className="text-red-500">{error}</p>}
 
+      {(query.trim() || categoryId) && (
+        <p className="text-sm text-slate-500">
+          {visiblePosts.length}件の記事が見つかりました
+        </p>
+      )}
+
       {isFiltering && (
         <p className="text-sm text-slate-500">
           {visiblePosts.length}件の記事が見つかりました
@@ -69,7 +76,18 @@ const AdminPostList: React.FC<Props> = ({
           key={post.id}
           className="flex items-center justify-between gap-4 rounded-lg border p-4"
         >
-          <div className="space-y-2">
+                    {post.coverImageURL && (
+            <Image
+              src={post.coverImageURL}
+              alt="" // 装飾扱い (タイトルが隣にあるため)
+              width={160}
+              height={90}
+              unoptimized // remotePatterns にないホストでもエラーにしない
+              className="aspect-video w-24 shrink-0 rounded-md object-cover sm:w-40"
+            />
+          )}
+
+          <div className="min-w-0 flex-1 space-y-2">
             <h2 className="text-lg font-bold">
               {post.title}
             </h2>
@@ -90,7 +108,7 @@ const AdminPostList: React.FC<Props> = ({
             </div>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex shrink-0 gap-2">
             <Link
               href={`/admin/posts/${post.id}/edit`}
               className="rounded bg-blue-600 px-3 py-1 text-white"

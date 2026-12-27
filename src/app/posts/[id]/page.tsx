@@ -6,7 +6,7 @@ import type { Post } from "@/app/_types/Post";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faSpinner } from "@fortawesome/free-solid-svg-icons";
 import Image from "next/image";
-import DOMPurify from "isomorphic-dompurify";
+import MarkdownContent from "@/app/_components/MarkdownContent";
 
 const Page: React.FC = () => {
   const [post, setPost] = useState<Post | null>(null);
@@ -67,10 +67,6 @@ const Page: React.FC = () => {
     return <div>指定idの投稿の取得に失敗しました。</div>;
   }
 
-  const safeHTML = DOMPurify.sanitize(post.content, {
-    ALLOWED_TAGS: ["b", "strong", "i", "em", "u", "br"],
-  });
-
   return (
     <main>
       <div className="space-y-2">
@@ -99,7 +95,8 @@ const Page: React.FC = () => {
           />
         </div>
 
-        <div dangerouslySetInnerHTML={{ __html: safeHTML }} />
+        <MarkdownContent content={post.content} />
+
       </div>
     </main>
   );

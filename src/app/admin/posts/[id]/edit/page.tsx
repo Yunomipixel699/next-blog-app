@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import MarkdownEditor from "@/app/_components/MarkdownEditor";
 
 type Category = {
   id: string;
@@ -93,7 +94,7 @@ const Page: React.FC = () => {
     setError("");
 
     try {
-      const response = await fetch(`/api/posts/${id}`, {
+      const response = await fetch(`/api/admin/posts/${id}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -152,14 +153,7 @@ const Page: React.FC = () => {
 
         <div className="space-y-2">
           <label htmlFor="content">本文</label>
-          <textarea
-            id="content"
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-            rows={15}
-            className="w-full rounded border p-2"
-            required
-          />
+          <MarkdownEditor value={content} onChange={setContent} />
         </div>
 
         <div className="space-y-2">

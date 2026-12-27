@@ -28,7 +28,7 @@ const Header: React.FC = () => {
           <div>
             <Link href="/">
               <FontAwesomeIcon icon={faFish} className="mr-1" />
-              YunomiPixel Blog
+              Yunomi_Blog
             </Link>
           </div>
           <nav aria-label="main menu" className="flex flex-wrap gap-3">
