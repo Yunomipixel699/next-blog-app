@@ -131,7 +131,7 @@ const Page: React.FC = () => {
   }
 
   return (
-    <main className="mx-auto max-w-2xl pb-16">
+    <main className="mx-auto max-w-2xl">
       <h1 className="mb-6 text-2xl font-bold">
         投稿記事の新規作成
       </h1>

@@ -14,7 +14,7 @@ const links = [
   {
     name: "Pixiv",
     url: "http://pixiv.net/users/109740251",
-    image: "/images/Pixiv.png",
+    image: "/images/pixiv.png",
   },
 ];
 
